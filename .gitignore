@@ -1,0 +1,38 @@
+# Dataset
+data/raw/
+data/processed/
+*.csv
+*.parquet
+*.pkl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Model weights
+*.joblib
+*.pt
+*.pth
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Experiment outputs
+results/
+
+# Additional model weights
+*.ubj
+*.onnx
+*.safetensors
+*.pkl.gz
+
+# Local dashboard
+dashboard/
