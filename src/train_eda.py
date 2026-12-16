@@ -105,7 +105,7 @@ def main():
  for ax,(name,Z) in zip(axes,coords.items()):
   im=ax.scatter(Z[:,0],Z[:,1],c=np.log1p(burden),s=5,alpha=.7,cmap='viridis');ax.set(title=name,xlabel='Component 1',ylabel='Component 2')
  fig.colorbar(im,ax=axes,label='log(1 + mutated gene count)');fig.savefig(out/'burden_projection.png',dpi=150);plt.close(fig)
- fig,ax=plt.subplots(figsize=(13,4.8),layout='constrained');ax.boxplot([np.log1p(burden[yi==i]) for i in range(nc)],labels=labels,showfliers=True,flierprops={'markersize':2,'alpha':.4});ax.tick_params(axis='x',rotation=60);ax.set_ylabel('log(1 + mutated gene count)');ax.set_title('Mutation burden by SUBCLASS (train only)');fig.savefig(out/'burden.png',dpi=150);plt.close(fig)
+ fig,ax=plt.subplots(figsize=(13,4.8),layout='constrained');ax.boxplot([np.log1p(burden[yi==i]) for i in range(nc)],tick_labels=labels,showfliers=True,flierprops={'markersize':2,'alpha':.4});ax.tick_params(axis='x',rotation=60);ax.set_ylabel('log(1 + mutated gene count)');ax.set_title('Mutation burden by SUBCLASS (train only)');fig.savefig(out/'burden.png',dpi=150);plt.close(fig)
  gene_stats=[{'gene':g,'n':int(total[j]),'classes':int((C[:,j]>0).sum()),'rates':rates[:,j].tolist(),'counts':C[:,j].tolist()} for j,g in enumerate(genes)]
  def ranked(d):return [{'gene':genes[j],'v':v,'n':sum(z.values()),'counts':[z.get(i,0) for i in range(nc)]} for (j,v),z in sorted(d.items(),key=lambda q:-sum(q[1].values())) if sum(z.values())>=5]
  def summary(d):
