@@ -14,17 +14,17 @@ Git, uv가 필요하다. uv 설치 안내: https://docs.astral.sh/uv/getting-sta
 저장소를 최초로 내려받는 팀원은 GitHub의 실제 저장소 URL을 사용한다.
 
 ```bash
-git clone -b feat/eda-van https://github.com/vancouver1126/Final-Hackathon_Carcinoma-classification.git
-cd Final-Hackathon_Carcinoma-classification/TEAM05_genomic_lr
+git clone -b dev https://github.com/vancouver1126/Final-Hackathon_Carcinoma-classification.git
+cd Final-Hackathon_Carcinoma-classification/261217_logistic_regression
 uv sync --locked
 ```
 
 이미 저장소가 있다면 해당 브랜치에서 업데이트한다.
 
 ```bash
-git switch feat/eda-van
+git switch dev
 git pull --ff-only
-cd TEAM05_genomic_lr
+cd 261217_logistic_regression
 uv sync --locked
 ```
 
