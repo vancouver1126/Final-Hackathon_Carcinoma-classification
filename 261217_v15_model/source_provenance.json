@@ -1,0 +1,39 @@
+{
+  "source_archive": "TEAM05_V15_feature_experiments.zip",
+  "source_archive_sha256": "d97e13313cac68d337d66935429c302431caad3cc15f9499720e0e737d23c80b",
+  "source_files_unchanged": [
+    "v12_features.py",
+    "extra_features.py",
+    "experiment.py",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "source_sha256": {
+    "v12_features.py": "a67cfff056aac8447071ab0b9576e66d1929bbd2a2378d41d401ab72593e08b4",
+    "extra_features.py": "3a88ee8c1522493207ed689ec23ca2c7c6788ba205066e6994e5554ec5659d10",
+    "experiment.py": "e376c3189281993c2cce418eba5e67a1d078e87424bb33d03769972bbb31ea1d",
+    "pyproject.toml": "3fac6bc2b69659cc394ba5302042cc638ce78b17b0a2b3dbd2f92b384b07077e",
+    "uv.lock": "5861dde27a56a8a622b7ac4c27862af944ece36b7e64a1f041aac29ef23a05bf",
+    "run_v15.py": "62cff88de4ec6ce53a98062c2773bb318c0f5c24ec2389c01b60559fe4e3adf6"
+  },
+  "validation": {
+    "syntax_pass": true,
+    "CLI_help_pass": true,
+    "train_only_5fold_feature_audit_pass": true,
+    "feature_counts_match_existing_V15_checkpoints": true,
+    "features_per_fold": [
+      15466,
+      15415,
+      15361,
+      15401,
+      15258
+    ],
+    "classifier_fits_in_share_validation": 0,
+    "test_used": false
+  },
+  "historical_scores": {
+    "raw_seed0_macro_f1": 0.48680363,
+    "binary_seed42_macro_f1": 0.49207523,
+    "note": "Original recorded results; not new training results from this sharing wrapper"
+  }
+}
