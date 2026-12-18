@@ -1,0 +1,18 @@
+[project]
+name = "team05-lightgbm-b4"
+version = "0.1.0"
+description = "TEAM05 B4 LightGBM single model (extra_trees, 5-seed average) cancer-type classification"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.3.5",
+    "pandas==2.2.3",
+    "scipy==1.17.0",
+    "scikit-learn==1.8.0",
+    "threadpoolctl==3.6.0",
+    "joblib==1.6.0",
+    "lightgbm==4.7.0",
+]
+
+[tool.uv]
+package = false

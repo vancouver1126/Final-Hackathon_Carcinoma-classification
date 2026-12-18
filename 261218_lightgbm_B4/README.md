@@ -8,9 +8,9 @@
 
 ## 2. 실행 방법
 
-### 2-1. 팀 공통 환경으로 실행 (권장)
+### 2-1. uv로 실행 (권장)
 
-팀 환경(`261217_logistic_regression`의 `pyproject.toml`·`uv.lock`)에는 lightgbm이 없다. 팀 파일을 바꾸지 않고, 실행할 때만 lightgbm을 함께 설치하는 `--with` 옵션을 쓴다. 이 폴더(`261218_lightgbm_B4`)에서 실행한다.
+이 폴더의 `pyproject.toml`·`uv.lock`으로 환경을 만든다. 버전은 팀 공통 환경(V12)과 같고 lightgbm만 추가했다. 이 폴더 안에서만 적용되며, 다른 폴더(예: `261217_logistic_regression`)의 환경에는 영향이 없다.
 
 **데이터 준비:** 대회에서 받은 원본 CSV를 이 폴더의 `data/raw/`에 복사한다. 원본 CSV는 Git에 올리지 않는다(`.gitignore`로 제외, `data/raw/.gitkeep`만 올린다).
 
@@ -22,27 +22,22 @@
 
 ```bash
 cd 261218_lightgbm_B4
-
-# 처음 한 번: 팀 환경 설치 (이미 했다면 생략)
-uv sync --locked --project ../261217_logistic_regression
+uv sync --locked                     # 처음 한 번: 환경 설치 (.venv 생성)
 
 # 검증: train만으로 group 5-fold OOF (test를 읽지 않는다)
-uv run --locked --project ../261217_logistic_regression --with lightgbm==4.7.0 \
-    python train_predict_B4.py --data-dir data/raw --cv
+uv run --locked python train_predict_B4.py --data-dir data/raw --cv
 
 # 검증 + OOF 확률 저장 (블렌딩·검증용, GitHub 업로드 금지)
-uv run --locked --project ../261217_logistic_regression --with lightgbm==4.7.0 \
-    python train_predict_B4.py --data-dir data/raw --cv --oof-out outputs/oof_B4.csv
+uv run --locked python train_predict_B4.py --data-dir data/raw --cv --oof-out outputs/oof_B4.csv
 
 # 제출 파일 생성: 전체 train으로 학습 후 test 추론 (test.csv, sample_submission.csv 필요)
-uv run --locked --project ../261217_logistic_regression --with lightgbm==4.7.0 \
-    python train_predict_B4.py --data-dir data/raw --out outputs/submission_B4.csv
+uv run --locked python train_predict_B4.py --data-dir data/raw --out outputs/submission_B4.csv
 ```
 
-- `--with lightgbm==4.7.0`은 팀 `pyproject.toml`·`uv.lock`을 수정하지 않는다(확인함).
+- Python 3.12가 필요하다. 없으면 `uv python install 3.12`를 먼저 실행한다.
 - macOS는 처음에 `brew install libomp`가 필요하다(LightGBM이 OpenMP를 쓴다).
-- Windows에서는 줄 끝의 `\` 대신 한 줄로 이어 쓴다.
 - 데이터 위치가 다르면 `--data-dir`만 바꾼다(예: 팀 V12 폴더의 데이터를 그대로 쓰려면 `--data-dir ../261217_logistic_regression/data/raw`).
+- `uv sync --locked`는 커밋된 `uv.lock`과 같은 버전으로 설치하며 lock 파일을 수정하지 않는다.
 
 ### 2-2. 다른 Python 환경에서 실행
 
@@ -62,17 +57,17 @@ python train_predict_B4.py --data-dir <데이터 폴더> --cv
 
 ### 2-4. 라이브러리 버전
 
-| 라이브러리 | 개발 검증 환경 (결과 확인됨) | 팀 공통 환경 + lightgbm (재현 확인 중) |
+| 라이브러리 | uv 환경 (이 폴더의 `uv.lock`, 재현 확인됨) | 개발 검증 환경 (재현 확인됨) |
 |---|---|---|
-| Python | 3.13.18 | 3.12 |
-| numpy | 2.5.3 | 2.3.5 |
-| pandas | 3.0.5 | 2.2.3 |
-| scipy | 1.18.1 | 1.17.0 |
-| scikit-learn | 1.9.1 | 1.8.0 |
+| Python | 3.12 | 3.13.18 |
+| numpy | 2.3.5 | 2.5.3 |
+| pandas | 2.2.3 | 3.0.5 |
+| scipy | 1.17.0 | 1.18.1 |
+| scikit-learn | 1.8.0 | 1.9.1 |
 | lightgbm | 4.7.0 | 4.7.0 |
 | joblib | 1.6.0 | 1.6.0 |
 
-- 4절의 검증 결과는 개발 검증 환경에서 얻었다. 팀 공통 환경에서 같은 결과(seed 42 OOF 0.4899, 예측 동일)가 나오는지는 **확인 중**이다. 확인되면 이 표를 갱신한다.
+- 두 환경에서 `--cv` 결과가 같다: seed 42 fold F1과 OOF 0.4899가 같고, OOF 예측이 100% 일치하며 확률 차이가 0이다(Linux x86_64에서 확인). macOS 등 다른 OS에서의 실행 결과는 따로 확인하지 않았다.
 
 ## 3. 모델의 데이터 흐름
 
@@ -111,7 +106,8 @@ python train_predict_B4.py --data-dir <데이터 폴더> --cv
 
 | 파일 | 생성 시점 | GitHub |
 |---|---|---|
-| `train_predict_B4.py`, `README.md` | - | 올린다 |
+| `train_predict_B4.py`, `README.md`, `pyproject.toml`, `uv.lock`, `.gitignore`, `data/raw/.gitkeep` | - | 올린다 |
+| `.venv/` | `uv sync` 시 | **올리지 않는다** |
 | `outputs/` 폴더 전체 | 실행 시 | **올리지 않는다** (커밋 전에 `git status`로 확인) |
 | 제출 파일(`--out`) | 제출 파일 생성 시 | **올리지 않는다** (개별 예측) |
 | 모델 파일(`--model-out`) | 선택 | **올리지 않는다** |
