@@ -1,0 +1,20 @@
+# 실행 산출물 (OOF 확률, 제출 파일, 모델) — 샘플별 정보라 GitHub에 올리지 않는다
+outputs/
+*.csv
+*.joblib
+*.pkl
+
+# 데이터 (원본 CSV는 올리지 않고 폴더 구조만 남긴다)
+data/raw/*
+!data/raw/.gitkeep
+
+# Python·환경
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 편집기·OS
+.DS_Store
+.idea/
+.vscode/
