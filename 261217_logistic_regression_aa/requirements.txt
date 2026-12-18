@@ -1,0 +1,8 @@
+# 실행 환경: Python 3.13
+# 정확한 버전은 본인 환경에서 pip freeze 로 다시 뽑아 덮어쓸 것
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.17.0
+scikit-learn==1.10.0
+xgboost==3.4.1
+openpyxl==3.1.5

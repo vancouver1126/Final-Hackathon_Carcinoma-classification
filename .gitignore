@@ -1,0 +1,22 @@
+# ── 대회 원본 데이터 (재배포 금지 · README Data rules) ──────
+**/data/raw/*
+!**/data/raw/.gitkeep
+
+# ── 제출 파일 · 모델 산출물 ────────────────────────────────
+**/outputs/
+submission*.csv
+*.npy
+*.pkl
+*.joblib
+
+# ── 파이썬 ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ── 에디터 / OS ────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
