@@ -37,7 +37,7 @@ StratifiedGroupKFold (Binary 변이 패턴 기반 그룹), seeds: 42, 7, 13, 21,
 ## Usage
 
 ```bash
-cd model_261219
+cd 261219_logistic_regression
 python -m pip install -r requirements_submission.txt
 
 # Cross-validation
